@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.3",
+	"geode": "5.9.0",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.zealousdateandtime",
 	"name": "ZealousDateAndTime",
-	"version": "v1.1.5",
+	"version": "v1.1.6",
 	"developer": "RayDeeUx",
 	"description": "Adds the time and date to the screen.",
-	"repository": "https://github.com/RayDeeUx/ZealousDateAndTime",
+	"repository": "https://codeberg.org/RayDeeUx/ZealousDateAndTime",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",

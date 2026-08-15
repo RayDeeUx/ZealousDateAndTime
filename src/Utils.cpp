@@ -139,7 +139,7 @@ namespace Utils {
 		return fmt::format("{}{}{}{}", daysString, hoursString, minutesString, secondsString);
 	}
 
-	CCLabelBMFont* getZDATL() {
+	geode::Label* getZDATL() {
 		if (!Manager::getSharedInstance()->zdatl) return nullptr;
 		return Manager::getSharedInstance()->zdatl->m_actualLabel;
 	}
@@ -180,18 +180,15 @@ namespace Utils {
 				else Utils::addZDATL();
 			}
 		} else if (zdatl) zdatl->getParent()->setVisible(!getBool("hideEverywhereElse"));
-		if (zdatl) {
-			if (!Utils::isModLoaded("ziegenhainy.dyslexia-simulator")) zdatl->setString(getCurrentTime().c_str());
-			else zdatl->setString(getCurrentTime().c_str(), false);
-		}
+		if (zdatl) zdatl->setText(Utils::getCurrentTime());
 	}
 
 	void addZDATL() {
 		auto zdatl = Utils::getZDATL();
 		if (zdatl) return zdatl->getParent()->setVisible(true);
-		auto newLabel = ZealousDateAndTimeLabel::create(Utils::getCurrentTime().c_str(), Utils::chooseFontFile(Utils::getInt("font")).c_str());
+		auto newLabel = ZealousDateAndTimeLabel::create(Utils::getCurrentTime(), Utils::chooseFontFile(Utils::getInt("font")));
 		if (!newLabel || !newLabel->m_actualLabel) return log::info("ZDATL addition operation failed, node was not created properly");
-		setupZDATL(newLabel->m_actualLabel);
+		Utils::setupZDATL(newLabel->m_actualLabel);
 		geode::OverlayManager::get()->addChild(newLabel);
 		newLabel->setVisible(true);
 		Manager::getSharedInstance()->zdatl = newLabel;
@@ -206,7 +203,7 @@ namespace Utils {
 		if (Utils::getBool("logging")) log::info("ZDATL removed");
 	}
 
-	void setupZDATL(CCLabelBMFont* label, CCSize win) {
+	void setupZDATL(geode::Label* label, CCSize win) {
 		Utils::setupMonthsAndDay();
 		label->setID("zealous-date-and-time-label"_spr);
 		label->setScale(Utils::getDouble("scale"));
@@ -216,9 +213,9 @@ namespace Utils {
 		if (Utils::getInt("font") == -2 && Utils::getBool("blending"))
 			label->setBlendFunc({GL_ONE_MINUS_DST_COLOR, GL_ONE_MINUS_SRC_ALPHA});
 		std::string alignment = Utils::getString("textAlign");
-		if (alignment == "Left") label->setAlignment(kCCTextAlignmentLeft);
-		else if (alignment == "Center") label->setAlignment(kCCTextAlignmentCenter);
-		else if (alignment == "Right") label->setAlignment(kCCTextAlignmentRight);
+		if (alignment == "Left") label->setAlignment(geode::Label::Alignment::Left);
+		else if (alignment == "Center") label->setAlignment(geode::Label::Alignment::Center);
+		else if (alignment == "Right") label->setAlignment(geode::Label::Alignment::Right);
 		label->setPosition({
 			win.width * static_cast<float>(Utils::getDouble("xPosition") / 100.f),
 			win.height * static_cast<float>(Utils::getDouble("yPosition") / 100.f)
@@ -237,7 +234,7 @@ namespace Utils {
 			manager->monthsMap.at(lang) : manager->monthsFallback;
 	}
 
-	void addChroma(CCLabelBMFont* label) {
+	void addChroma(geode::Label* label) {
 		label->setColor({255, 255, 255});
 		label->setOpacity(255);
 		CCActionInterval* sequence = CCSequence::create(

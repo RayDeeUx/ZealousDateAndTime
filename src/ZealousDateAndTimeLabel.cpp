@@ -4,7 +4,7 @@
 
 using namespace geode::prelude;
 
-ZealousDateAndTimeLabel* ZealousDateAndTimeLabel::create(const char* content, const char* fontFile) {
+ZealousDateAndTimeLabel* ZealousDateAndTimeLabel::create(std::string content, std::string fontFile) {
 	auto* ret = new ZealousDateAndTimeLabel();
 	if (ret && ret->init(content, fontFile)) {
 		ret->autorelease();
@@ -14,17 +14,17 @@ ZealousDateAndTimeLabel* ZealousDateAndTimeLabel::create(const char* content, co
 	return nullptr;
 }
 
-bool ZealousDateAndTimeLabel::init(const char* content, const char* fontFile) {
+bool ZealousDateAndTimeLabel::init(std::string content, std::string fontFile) {
 	if (!CCNode::init()) return false;
 	this->setContentSize({0, 0});
-	this->m_actualLabel = CCLabelBMFont::create(content, fontFile);
+	this->m_actualLabel = geode::Label::create(content, fontFile);
 	this->addChild(this->m_actualLabel);
 	this->setID("zealous-date-and-time-node-container"_spr);
 	return true;
 }
 
 void ZealousDateAndTimeLabel::update(float dt) {
-	CCLabelBMFont* zdatl = Utils::getZDATL();
+	geode::Label* zdatl = Utils::getZDATL();
 	if (!zdatl || !zdatl->getParent()) return;
 	if (!Utils::modEnabled()) return zdatl->getParent()->setVisible(false);
 	Utils::handleZDATL();

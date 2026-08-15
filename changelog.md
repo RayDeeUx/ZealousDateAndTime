@@ -1,4 +1,6 @@
 # ZealousDateAndTime Changelog
+## v1.1.6
+- Port to Geode v5.9.0 to use  `geode::Label`  .
 ## v1.1.5
 - Fix a pretty egregious crash that prevented this mod from working properly.
   - Did I ever mention how wonderful it is to be using a decade-old game engine?

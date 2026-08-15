@@ -2,9 +2,9 @@
 
 class ZealousDateAndTimeLabel : public cocos2d::CCNode {
 public:
-	bool init(const char*, const char*);
-	cocos2d::CCLabelBMFont* m_actualLabel;
-	static ZealousDateAndTimeLabel* create(const char*, const char*);
+	geode::Label* m_actualLabel;
+	bool init(std::string, std::string);
+	static ZealousDateAndTimeLabel* create(std::string, std::string);
 	void update(float dt) override;
 	void updateWrapper(float dt) {
 		ZealousDateAndTimeLabel::update(dt);
