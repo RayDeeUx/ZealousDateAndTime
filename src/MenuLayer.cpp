@@ -23,3 +23,13 @@ class $modify(MyMenuLayer, MenuLayer) {
 		return true;
 	}
 };
+
+$on_game(TexturesUnloaded) {
+	Manager::getSharedInstance()->zdatl = nullptr;
+}
+
+$on_game(TexturesLoaded) {
+	if (!Manager::getSharedInstance()->calledAlready) return;
+	if (!Utils::modEnabled()) return;
+	Utils::addZDATL();
+}
